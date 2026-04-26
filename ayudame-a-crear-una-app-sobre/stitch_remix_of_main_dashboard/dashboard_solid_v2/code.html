@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d8dae1",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "inverse-on-surface": "#eef1f7",
+                      "tertiary": "#894300",
+                      "on-primary-fixed": "#001d36",
+                      "background": "#f8f9ff",
+                      "outline": "#717882",
+                      "tertiary-fixed": "#ffdcc6",
+                      "error": "#ba1a1a",
+                      "secondary": "#835500",
+                      "primary-container": "#0072be",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#291800",
+                      "surface-container-low": "#f1f3fa",
+                      "inverse-primary": "#9ecaff",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eceef5",
+                      "primary-fixed": "#d1e4ff",
+                      "tertiary-container": "#ad5702",
+                      "on-surface": "#181c21",
+                      "on-tertiary-fixed": "#301400",
+                      "on-surface-variant": "#404751",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#0061a3",
+                      "outline-variant": "#c0c7d3",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#feae2f",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb785",
+                      "secondary-fixed-dim": "#ffb955",
+                      "surface-container-high": "#e6e8ef",
+                      "primary-fixed-dim": "#9ecaff",
+                      "surface-variant": "#e0e2e9",
+                      "on-primary-fixed-variant": "#00497d",
+                      "on-primary-container": "#edf3ff",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary-container": "#6c4500",
+                      "secondary-fixed": "#ffddb4",
+                      "surface-container-highest": "#e0e2e9",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#fff0e8",
+                      "inverse-surface": "#2d3136",
+                      "primary": "#005996",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#633f00",
+                      "on-background": "#181c21"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "container_max": "1280px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Manrope"],
+                      "label-bold": ["Manrope"],
+                      "h1": ["Manrope"],
+                      "body-md": ["Manrope"],
+                      "caption": ["Manrope"],
+                      "h3": ["Manrope"],
+                      "h2": ["Manrope"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .thinkpill-accent { position: absolute; top: 0; left: 0; width: 100%; height: 4px; border-radius: 16px 16px 0 0; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-[#F8FAFC] dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-xl font-extrabold tracking-tighter text-[#0072BE] dark:text-blue-400">SOLID</span>
+<div class="h-6 w-[1px] bg-outline-variant mx-2 hidden md:block"></div>
+<span class="text-slate-500 font-medium text-sm hidden md:block">Repsol Ecosystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional headshot of a business executive with a friendly expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGNZkLO33I8t_tLaDanvFPqQSxvmbditvw6UuRt_5mdUs2RQ4jeg1tabFNzvYqa4hr7bgvhRhDLX8lAA7u0tEYtEyKwnUdth3Wg20LnoZJax2PAA9E4VvAA6bqjFL1KfXrUScplLGcK8a9_FFbRWCyI5s5N-82KuVcP-DU6Ycj2L78AcHj6BTERoCYO3qn3vyJrrktlb_857tPWOJYI-Uw9r2F17VDyaJBCSe_WWPxsF_llaGScPhrlz46HR8wPWNgg8xKtv23LoVA"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-[1280px] mx-auto min-h-screen">
+<!-- Welcome Section -->
+<section class="mb-lg">
+<h1 class="font-h1 text-h1 text-on-surface mb-xs">Bienvenido, Decision Maker</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Tu panel estratégico de aprendizaje e impacto en Repsol.</p>
+</section>
+<!-- AI Agent Hero Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<div class="md:col-span-8 relative overflow-hidden rounded-xl bg-primary-container p-8 text-on-primary shadow-xl shadow-primary/20">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-md">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-bold text-label-bold uppercase tracking-wider">Tu Agente IA está Activo</span>
+</div>
+<h2 class="font-h2 text-h2 mb-md max-w-xl">Optimiza tu estrategia con insights generados en tiempo real.</h2>
+<button class="bg-secondary-container text-on-secondary-container font-label-bold px-6 py-3 rounded-lg flex items-center gap-2 hover:opacity-90 transition-all active:scale-95">
+                        Consultar al Agente
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Abstract Decorative Element -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute right-10 top-10 w-40 h-40 bg-secondary/20 rounded-full blur-2xl"></div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/30 flex-1">
+<span class="text-secondary font-label-bold text-caption uppercase block mb-xs">Tu Progreso</span>
+<h3 class="font-h3 text-h3 mb-md text-primary">84%</h3>
+<div class="w-full bg-surface-container h-1.5 rounded-full mb-md">
+<div class="bg-secondary h-full rounded-full w-[84%]"></div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Estás por encima del 12% de tus pares en Repsol.</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/30 flex-1 flex items-center justify-between">
+<div>
+<span class="text-on-surface-variant font-label-bold text-caption uppercase block">Siguiente Hito</span>
+<p class="font-body-md text-body-md font-semibold">Logistics Mastery</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+</section>
+<!-- Continúa aprendiendo (Streaming Card Layout) -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-h3 text-h3 text-on-surface">Continúa aprendiendo</h3>
+<button class="text-primary font-label-bold flex items-center gap-1 hover:underline">
+                    Ver todo <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Thinkpill 1 -->
+<div class="group relative bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-outline-variant/20 overflow-hidden">
+<div class="thinkpill-accent bg-primary"></div>
+<div class="p-6">
+<span class="font-label-bold text-caption text-primary uppercase mb-2 block">Ecosistema</span>
+<h4 class="font-h3 text-[20px] mb-4 group-hover:text-primary transition-colors">Registro en entorno Repsol</h4>
+<div class="flex items-center gap-4 mb-6 text-on-surface-variant font-caption">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span> 12 min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="equalizer">equalizer</span> Básico</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="w-2/3 bg-surface-container h-1 rounded-full">
+<div class="bg-secondary h-full rounded-full w-[45%]"></div>
+</div>
+<span class="font-label-bold text-caption text-secondary">45%</span>
+</div>
+</div>
+</div>
+<!-- Thinkpill 2 -->
+<div class="group relative bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-outline-variant/20 overflow-hidden">
+<div class="thinkpill-accent bg-tertiary"></div>
+<div class="p-6">
+<span class="font-label-bold text-caption text-tertiary uppercase mb-2 block">Data Strategy</span>
+<h4 class="font-h3 text-[20px] mb-4 group-hover:text-tertiary transition-colors">Impacto de Sprinklr</h4>
+<div class="flex items-center gap-4 mb-6 text-on-surface-variant font-caption">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span> 24 min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="equalizer">equalizer</span> Avanzado</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="w-2/3 bg-surface-container h-1 rounded-full">
+<div class="bg-secondary h-full rounded-full w-[10%]"></div>
+</div>
+<span class="font-label-bold text-caption text-secondary">10%</span>
+</div>
+</div>
+</div>
+<!-- Thinkpill 3 (Next Up) -->
+<div class="group relative bg-surface-container-low rounded-xl border border-dashed border-outline-variant/50 p-6 flex flex-col justify-center items-center text-center opacity-80">
+<span class="material-symbols-outlined text-outline text-4xl mb-2" data-icon="bookmark_add">bookmark_add</span>
+<p class="font-label-bold text-on-surface-variant">Explorar más contenido sugerido</p>
+</div>
+</div>
+</section>
+<!-- Proyectos Activos (Asymmetric Grid) -->
+<section class="mb-xl">
+<h3 class="font-h3 text-h3 text-on-surface mb-md">Proyectos activos</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-white rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col sm:flex-row">
+<div class="sm:w-1/2 h-48 sm:h-auto relative">
+<img class="w-full h-full object-cover" data-alt="Modern logistics center with automated robots and rows of organized shelves in a high-tech warehouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5HWgbOyF3Ash95irOyKuk4ialwLWugKhLUtwXHYuXIlTRnvjJVqg0BP4ie0BDWuC3MJe6zoD90zJv-Iyxfp2LBrG8t2Wu3BH9ALGZAc3XJZnghOgfYtc1zizpVyw9wa0ns_xTlIm_WjENmir49Ru2pueFGfpV0yIg4oPYE9UejzJinl6VHIfWSLdjOyDzFTQ97NaGM8_PWUECdQehHBtC-6D43o00C-LlCX1lq1oEnHc1M41cxNBnihaO4cU7zhM66a1wMuR5xRT"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/10"></div>
+</div>
+<div class="sm:w-1/2 p-8">
+<span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full font-label-bold text-[10px] uppercase mb-md">Operational Excellence</span>
+<h4 class="font-h2 text-h3 mb-sm">Optimization Logistics Q4</h4>
+<p class="font-body-md text-on-surface-variant mb-md">Implementación de modelos predictivos para la cadena de suministro global.</p>
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary text-[10px] text-white flex items-center justify-center font-bold">+5</div>
+</div>
+<span class="font-caption text-on-surface-variant ml-2">Equipo asignado</span>
+</div>
+</div>
+</div>
+<div class="bg-[#003459] rounded-xl p-8 text-white flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-md" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h4 class="font-h3 text-h3 mb-sm text-white">Próxima entrega</h4>
+<p class="text-blue-100 font-body-md">Informe de eficiencia de la Fase 1.</p>
+</div>
+<div class="mt-md">
+<div class="text-h2 font-bold mb-1">3 días</div>
+<p class="text-blue-200 text-caption uppercase tracking-widest">Cuenta atrás</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Módulos recomendados (Horizontal Scroll / Grid) -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-h3 text-h3 text-on-surface">Módulos recomendados</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-sm shadow-sm group-hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover" data-alt="Conceptual visualization of artificial intelligence with glowing neural network connections in deep blue space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhLXLviUVmZBgAHzKAkQ0LtD8CHmUD7rQwPQiiKoRcu_CdBdU9mA4p5N3u1LwBqWsfkGDaRaAmWMC0UtvT9w5hLprpmhvXQYfKKuoADQ-LTLu_ysvN0EnYdBnIZ87by6YSnuctBW8sDAgbBsucFNxOvKzfyYw6goddXYT2sWi4LcqJ_jw-nSQE7JJbQVQgynf36mhbXUgTSbL846wetfQHTXuptqamVslPbzjENI3xHB_vQ1xCRed8B1sF6yHVV6EsJUaPosz84nNQ"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded font-bold">1:45:00</div>
+</div>
+<h5 class="font-label-bold text-on-surface group-hover:text-primary transition-colors">Masterclass IA: Fundamentos Estratégicos</h5>
+<p class="font-caption text-on-surface-variant">Impartido por Beonit Experts</p>
+</div>
+<!-- Repeat for other items if needed for visual density -->
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-sm shadow-sm group-hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover" data-alt="Close up of a tablet screen displaying colorful financial data charts and analytical business graphs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnKQaauUUxUdd5mkYZVDu4GymJvJQ2nSbik9lZw0dF1lpk9xirCUxMB7Vuo_N7uxS12xmUZDYSIKLRTYEPXrh7mc_rlSMUjR54hs_teCNqr2mfresVWlpJffpdafubf2A0jR4wF9TFMyzQgBGDLw_2zAnffu8AJcxdZ3M1RZHYCeSgu887T27eKvyUhL_enmslOj1hVhqTx-R7ClnxIA-Q1W582Kj0c25G2jZs6mEpmmBDI1-gcL-ULLdVARGcv2d4iHEsbPzVlC9E"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded font-bold">45:15</div>
+</div>
+<h5 class="font-label-bold text-on-surface group-hover:text-primary transition-colors">Análisis de Datos en Tiempo Real</h5>
+<p class="font-caption text-on-surface-variant">Certificación Interna</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-sm shadow-sm group-hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover" data-alt="Diverse team of engineers collaborating around a computer screen in a bright modern tech office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUv4tl3G-USSE5zfF4ovOU40qHL4zNDbrcUPZSkYGO69m0RmiWlP_MfaSwVK6DPISnS7kZstJiEVVG6uKpNMqWWyePDS3XdFvVT18sA7pewbiH9gBcu5VNjmh9DFnsCz9p4qgbjq3nkEBsYaPV_uuOnplZf2weNH_zl3RUDM-mDm_XdhOZIr_vI5CUKbhnrOinR0PscShSDdsCGYoYkgL-0EXb7YUmfdlBR3kTDIBOxn8QHgIBfmKOs9mPVoKrVDmUZFWdyfoG1Fbg"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded font-bold">12:30</div>
+</div>
+<h5 class="font-label-bold text-on-surface group-hover:text-primary transition-colors">Metodologías Ágiles Repsol</h5>
+<p class="font-caption text-on-surface-variant">Liderazgo y Procesos</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-sm shadow-sm group-hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover" data-alt="Satellite view of the earth at night with glowing connection lines representing global communication network" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAVWXRdM518jf2vtH8_JjtGN4tiSLbRFFRm37592AM-xu0GCb2R0wbYAOCjViVAeq892EiSzPUxLAL5DYt8faQD_RJ3HLpwMTgvDCHPrtpE5zRfUdMt1lUlttN6COj2yNUiBoTHojm2jQLMnEnoyx3J7RYvwsmH-19gApnV8EGmt8iZUU6sHaP7OBOoGmoRq4G1LmVDwRjgVb6N0qrjDKrkwAKSbRaLhxVfaepNAFAwoVjxanLENxDo-bSfiAD-R0JWY9yAKvmdFYg"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded font-bold">38:00</div>
+</div>
+<h5 class="font-label-bold text-on-surface group-hover:text-primary transition-colors">Sostenibilidad y Transición Energética</h5>
+<p class="font-caption text-on-surface-variant">Visión 2050</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,114,190,0.06)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3">
+<a class="flex flex-col items-center justify-center text-[#0072BE] dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-xl px-4 py-1.5 transition-all scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-manrope text-[10px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0072BE] dark:hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-manrope text-[10px] font-medium mt-1">Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0072BE] dark:hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-manrope text-[10px] font-medium mt-1">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0072BE] dark:hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-manrope text-[10px] font-medium mt-1">AI Agent</span>
+</a>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0072BE] dark:hover:text-blue-300 transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-manrope text-[10px] font-medium mt-1">More</span>
+</button>
+</div>
+</nav>
+<!-- FAB (Conditional logic - rendered on Home) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>

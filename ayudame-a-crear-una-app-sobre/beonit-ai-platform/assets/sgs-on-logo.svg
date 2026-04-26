@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 290" role="img" aria-labelledby="title desc">
+  <title id="title">SGS ON</title>
+  <desc id="desc">SGS ON logo with grey SGS lettering, orange divider lines, and gradient ON mark.</desc>
+  <defs>
+    <linearGradient id="onGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7a1a"/>
+      <stop offset="35%" stop-color="#e01f80"/>
+      <stop offset="62%" stop-color="#006eb8"/>
+      <stop offset="82%" stop-color="#9ac652"/>
+      <stop offset="100%" stop-color="#ffd400"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="290" fill="none"/>
+
+  <text x="132" y="246"
+        fill="#7d7f82"
+        font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif"
+        font-size="250"
+        font-weight="900"
+        letter-spacing="-22">SGS</text>
+
+  <path d="M14 250H528" stroke="#f3a525" stroke-width="5" stroke-linecap="square"/>
+  <path d="M530 15V290" stroke="#f3a525" stroke-width="5" stroke-linecap="square"/>
+
+  <circle cx="678" cy="170" r="60"
+          fill="none"
+          stroke="url(#onGradient)"
+          stroke-width="44"
+          stroke-linecap="round"/>
+
+  <path d="M790 226V119
+           C790 93 809 82 832 100
+           C854 117 866 154 884 188
+           C902 222 916 226 927 226
+           C943 226 947 210 947 191V116"
+        fill="none"
+        stroke="url(#onGradient)"
+        stroke-width="44"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

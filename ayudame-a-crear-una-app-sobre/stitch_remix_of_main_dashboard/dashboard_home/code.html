@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f3f3",
+                    "primary-fixed": "#d1e4ff",
+                    "on-secondary-fixed": "#36003d",
+                    "outline-variant": "#c0c7d3",
+                    "secondary-fixed": "#ffd6fc",
+                    "primary-container": "#0072be",
+                    "on-primary-container": "#edf3ff",
+                    "surface-tint": "#0061a3",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#fff0e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-fixed-dim": "#fdaaff",
+                    "primary-fixed-dim": "#9ecaff",
+                    "secondary": "#8e3d96",
+                    "surface-container": "#eeeeee",
+                    "on-tertiary-fixed": "#291800",
+                    "on-surface-variant": "#404751",
+                    "background": "#f9f9f9",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-secondary-container": "#7a2a83",
+                    "on-background": "#1b1b1b",
+                    "on-primary-fixed-variant": "#00497d",
+                    "tertiary-container": "#986300",
+                    "surface": "#f9f9f9",
+                    "surface-bright": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dadada",
+                    "inverse-surface": "#303030",
+                    "inverse-primary": "#9ecaff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#001d36",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "secondary-container": "#fa9dfe",
+                    "tertiary": "#784d00",
+                    "error-container": "#ffdad6",
+                    "primary": "#005996",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#73227c",
+                    "outline": "#717882",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-surface": "#1b1b1b",
+                    "tertiary-fixed": "#ffddb4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "mobile-margin": "16px",
+                    "desktop-gutter": "24px",
+                    "base": "8px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "label-bold": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "display-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "caption": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "headline-sm": ["Manrope"],
+                    "headline-lg": ["Manrope"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233, 236, 239, 0.5);
+        }
+        ::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background selection:bg-primary-fixed">
+<!-- Navigation Drawer (Mobile/Desktop Sidebar) -->
+<aside class="hidden md:flex h-full w-64 fixed left-0 top-0 z-[60] flex flex-col py-8 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-xl font-manrope font-medium text-sm">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<span class="text-sky-700 dark:text-sky-400 font-black text-xl tracking-tighter">Beonit AI</span>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 border-r-4 border-sky-700 flex items-center gap-3 px-4 py-3 rounded-l-md cursor-pointer transition-transform duration-200">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 px-4 py-3 rounded-md cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">school</span>
+<span>Learning</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 px-4 py-3 rounded-md cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">assignment</span>
+<span>Projects</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 px-4 py-3 rounded-md cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>AI Agent</span>
+</div>
+</nav>
+<div class="px-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional male executive in a neutral studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2hFqA1q7DC_um_XE4jlMV_VBDmVYK3JymYD_PEMfFOwQlxBKa8OElnW_nPLQW-4XI1mPXKsPEMBtOOJ7CwmqHFonCUrV72IAyoojr6yG_-XhGul-kS207s6WDP6a3nwZqv5CvFgO9ZH1CMTE_-0p091967ujdQGU0YbE2OnPJndCGYfqJdV2p0Xsw8soVuNPx4QAQ-2WdY5CDkOokokksMCX_8_JkzMcvJmNoZ7Zpn0clB-6xePw6SSOVaEpZDR5fiRJrSAchJbad"/>
+</div>
+<div>
+<div class="font-bold text-on-background">Decision Maker</div>
+<div class="text-[10px] text-slate-400 uppercase tracking-widest">Premium Tier</div>
+</div>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 px-4 py-3 rounded-md cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md font-manrope antialiased tracking-tight docked full-width top-0 sticky z-50 border-b border-slate-200/50 dark:border-slate-800/50 shadow-[0_20px_40px_rgba(0,114,190,0.05)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-sky-700">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant/30 w-96">
+<span class="material-symbols-outlined text-slate-400 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full text-on-surface" placeholder="Buscar módulos, proyectos o IA..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline font-bold text-sky-700">Beonit AI</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-xs font-bold ring-2 ring-primary-fixed">
+                        DM
+                    </div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-6 md:p-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero / Welcome Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-sky-700 p-8 text-white flex flex-col justify-between shadow-2xl min-h-[320px]">
+<div class="relative z-10">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold tracking-widest uppercase mb-6">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">colors_spark</span> AI Insight
+                        </span>
+<h1 class="font-display-md text-display-md mb-4 leading-tight">Bienvenido, Decision Maker.</h1>
+<p class="text-white/80 max-w-md font-body-md">Tienes 3 proyectos activos que requieren tu atención hoy. El agente Beonit ha preparado un resumen ejecutivo.</p>
+</div>
+<div class="relative z-10 flex gap-4">
+<button class="bg-white text-primary px-6 py-3 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-transform">Ver Resumen</button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-6 py-3 rounded-xl font-bold text-sm transition-colors">Mis Proyectos</button>
+</div>
+<!-- Decorative Background Image -->
+<div class="absolute inset-0 opacity-30 mix-blend-overlay">
+<img alt="Abstract Background" class="w-full h-full object-cover" data-alt="smooth gradient flowing from deep navy to soft lavender with subtle grain texture and flowing organic shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfj8iSN6laGEEdrsVfSa_DofRchk03Z32yvQzODabp4G119qRNjeTZ31PWnQ-7RSeeAeU8mxvZhz91SaX8uZpCYVoW95XoGcr73J3msRlhMPYkRjqEVig-Cwl77f-34woQlZv6NYEhHfbMi8mQj7ofc5MIqhvLIw4rBJdJWbSY5Re0jdSI0jULVfGktEk0YgLQDxf2plvZXat9REccVgWsF7tzgjWuNLAG5DKzlbtnzsjEmTfFB2yf3YZMbMC0davvvZAyHJt23MNg"/>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-8 flex flex-col justify-between shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Tu Agente IA</h3>
+<p class="text-slate-500 text-sm mb-6">Disponible para consultas estratégicas 24/7.</p>
+<div class="space-y-3">
+<div class="p-3 bg-secondary/5 rounded-xl border border-secondary/10 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-lg">chat_bubble</span>
+<p class="text-xs text-on-secondary-container">"He analizado el mercado energético. ¿Quieres ver el reporte?"</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-secondary text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span> Hablar con Beonit
+                    </button>
+</div>
+</section>
+<!-- Horizontal Rows (Streaming Style) -->
+<!-- Continúa aprendiendo -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-background tracking-tight">Continúa aprendiendo</h2>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">Ver todo <span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+<div class="flex overflow-x-auto pb-4 gap-6 no-scrollbar -mx-6 px-6">
+<!-- Card 1 -->
+<div class="flex-shrink-0 w-[300px] glass-card rounded-2xl overflow-hidden group cursor-pointer shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div class="relative h-40 overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="minimalist dashboard visualization on a high-end laptop screen with soft blue studio lighting and professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAASkJUFFoF32D6-9ZHIYWJ4Phsu8gXSZU2UiozRZ1o_zfUqYyFIH0Xr23-zbsvL_OW47yu1Fr7qPHMTvmvZcYBW4_IfNd5k_muwCw5zVJwoOFBPAEgSiC7uU94HVNRqBHFp9tfmr1doUUceIiDSzs39h0QzjkjS7nMri40427sb4W00GSwycpvUnfjZ0OiRmYuGVO3ULYDi05AYY_wBatb-dLhUetW00ZrAteTXX2SprYx8o0fbfBRynvjzarQ4dCEl3wPmNcaPopa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<span class="bg-primary px-2 py-1 rounded text-[10px] font-bold text-white uppercase tracking-wider">Business</span>
+<span class="bg-white/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-white">12 min restantes</span>
+</div>
+</div>
+<div class="p-5 space-y-4">
+<h4 class="font-headline-sm text-headline-sm line-clamp-1">Estrategias de IA Generativa</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-xs text-slate-500 font-medium">
+<span>Progreso</span>
+<span>75%</span>
+</div>
+<div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-sky-400 w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-shrink-0 w-[300px] glass-card rounded-2xl overflow-hidden group cursor-pointer shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div class="relative h-40 overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="clean financial charts and data points on a screen with cool blue tones and modern flat design style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE5duNs4WK2kLa3EgIZzcIqkeS3Al6cVv-1t-wvf2Xdqsfnth7lt5MKKuQgqO8HN8Y-JwJBBs0KLgA5rm8tgXPcuLAODG8X_wF-TqQzqtP-0y365kyhvOPQzkhujBP2H1IHHzwVnaD6ICTZVsnM6rlVoRBg6QJkvoUa2Dwl9be6j-6SV3PoKMYnMbGlzV0f93nWHI57x4EHJAGGi9ZiLuxcazr-9qZye1sd2FRl7Yw0inIV749lUl64Ah6Ge0_2UwKaUMS-cHJ3LDy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<span class="bg-secondary px-2 py-1 rounded text-[10px] font-bold text-white uppercase tracking-wider">Tech</span>
+<span class="bg-white/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-white">45 min restantes</span>
+</div>
+</div>
+<div class="p-5 space-y-4">
+<h4 class="font-headline-sm text-headline-sm line-clamp-1">Data Science para Directivos</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-xs text-slate-500 font-medium">
+<span>Progreso</span>
+<span>20%</span>
+</div>
+<div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-purple-400 w-1/5"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex-shrink-0 w-[300px] glass-card rounded-2xl overflow-hidden group cursor-pointer shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div class="relative h-40 overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="diverse group of professionals in a high-tech meeting room with digital displays and collaborative atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8VU9eyQeA2kQR2o0li-_YtUJLMrESn97Zt1NT34fP0trzpD9U0t1FoP0rkW7x9LzzvAmmQhs0kpyRlqCz3WFHr_XVE6660pyKpqJpNP5Y2wnq13KoI2lAnqV2A_r0JW8fqOrhJSGmiGoAncC2WGS1Irk_SvMzoh7npa6Ab7VEjJfoQ0ThFz_tn4nXPw-oP5-RQnBVEi4dkS81-nEAbCimgdr8Zt7Ppujs3KhkXY-1IM7Kh1pyrrBkebT-w8gZ_tI9I0atvRvOnp3n"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<span class="bg-tertiary-container px-2 py-1 rounded text-[10px] font-bold text-white uppercase tracking-wider">Soft Skills</span>
+<span class="bg-white/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-white">5 min restantes</span>
+</div>
+</div>
+<div class="p-5 space-y-4">
+<h4 class="font-headline-sm text-headline-sm line-clamp-1">Liderazgo en Tiempos de Crisis</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-xs text-slate-500 font-medium">
+<span>Progreso</span>
+<span>92%</span>
+</div>
+<div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary to-yellow-500 w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Proyectos activos -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-background tracking-tight">Proyectos activos</h2>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">Gestionar proyectos <span class="material-symbols-outlined text-sm">settings</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Project 1 -->
+<div class="glass-card p-6 rounded-2xl flex items-center justify-between group hover:border-primary/30 transition-colors shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">insights</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">Optimización Logística Q4</h4>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-primary bg-primary/10 px-2 py-0.5 rounded-full">En curso</span>
+<span class="text-xs text-slate-400 font-medium">Actualizado hace 2h</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</div>
+<!-- Project 2 -->
+<div class="glass-card p-6 rounded-2xl flex items-center justify-between group hover:border-primary/30 transition-colors shadow-[0_20px_40px_rgba(0,114,190,0.05)]">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">Integración API Beonit</h4>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">Revisión</span>
+<span class="text-xs text-slate-400 font-medium">Esperando feedback</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-secondary transition-colors">arrow_forward_ios</span>
+</div>
+</div>
+</section>
+<!-- Módulos recomendados (Bento Style) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-background tracking-tight">Módulos recomendados</h2>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs font-bold border border-secondary/20">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> Basado en tu perfil
+                        </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[500px]">
+<div class="md:col-span-2 md:row-span-2 relative rounded-3xl overflow-hidden group shadow-xl">
+<img alt="Tech Module" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-tech neural network visualization with glowing fiber optic cables and digital particles in deep blue and purple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBahZoI4mrGw1UWsYd2HvIXweEVAwnWo-L48a7xiEArKXgEK4eiHo-pEuMj5opg6omS8S1TPlDf_ldqlivoPRrE7PPV6dXv2qxH2fUze4Mi4JT8pi6IbQj40_QsBbD8HHohoIkC2xC1MQ24GbT5lrP7dwFr4Jec96HHG9gpfCVXXY3fXKmhwFsV7Nyj73uDXLIIH7TkyLa7cf-rrnfKL8tbOtIuftbiS4v-zSy6VJTL6F8MmW4nhQtXaz1ldlWPKjTopABwZNG7B-Du"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+<span class="text-xs font-bold text-secondary uppercase tracking-[0.2em] mb-2">Destacado</span>
+<h3 class="text-white text-3xl font-black mb-4 leading-tight">Masterclass: El Futuro de la IA Simbólica</h3>
+<div class="flex items-center gap-4 text-white/70 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 2h 30min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">star</span> 4.9/5</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 glass-card rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-xl mb-1">Ciberseguridad B2B</h4>
+<p class="text-slate-500 text-sm">Protección de activos digitales en la nube.</p>
+</div>
+<span class="w-10 h-10 bg-error/10 text-error rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">security</span>
+</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-slate-400">Dificultad: Intermedio</span>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg text-xs font-bold active:scale-95 transition-transform">Empezar</button>
+</div>
+</div>
+<div class="md:col-span-1 glass-card rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+<div class="w-12 h-12 bg-tertiary-container/10 text-tertiary rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h4 class="font-bold text-sm leading-tight">Neurociencia del Aprendizaje</h4>
+<button class="mt-4 text-primary text-xs font-bold flex items-center gap-1">Explorar <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+</div>
+<div class="md:col-span-1 glass-card rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h4 class="font-bold text-sm leading-tight">Mercados Predictivos</h4>
+<button class="mt-4 text-primary text-xs font-bold flex items-center gap-1">Explorar <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+</div>
+</div>
+</section>
+</div>
+<!-- FAB for AI Agent Quick Access (Only on Home/Dashboard) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all z-[70] group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute right-full mr-4 bg-white px-4 py-2 rounded-xl shadow-xl text-secondary text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-secondary/10">
+                ¿En qué puedo ayudarte?
+            </div>
+</button>
+</main>
+<!-- Mobile Bottom Navigation Shell (Suppressed on Desktop via Tailwind config rule) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-slate-100 flex justify-around items-center py-3 z-[60]">
+<div class="flex flex-col items-center gap-1 text-sky-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-medium">Learning</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-[10px] font-medium">Projects</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-[10px] font-medium">AI Agent</span>
+</div>
+</nav>
+</body></html>

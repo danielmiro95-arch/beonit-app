@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOLID x Repsol - Sprinklr Fundamentals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffddb4",
+                        "surface-container-highest": "#e0e2e9",
+                        "on-secondary-container": "#6c4500",
+                        "on-tertiary-container": "#ffeffa",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0061a3",
+                        "on-tertiary-fixed": "#36003d",
+                        "inverse-on-surface": "#eef1f7",
+                        "secondary-container": "#feae2f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d1e4ff",
+                        "outline-variant": "#c0c7d3",
+                        "on-surface": "#181c21",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3136",
+                        "surface-container-high": "#e6e8ef",
+                        "surface-variant": "#e0e2e9",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#9ecaff",
+                        "tertiary-fixed": "#ffd6fc",
+                        "on-primary-container": "#edf3ff",
+                        "on-background": "#181c21",
+                        "secondary-fixed-dim": "#ffb955",
+                        "on-primary-fixed": "#001d36",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed-variant": "#00497d",
+                        "secondary": "#835500",
+                        "primary": "#005996",
+                        "surface-dim": "#d8dae1",
+                        "surface-container-low": "#f1f3fa",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#0072be",
+                        "on-secondary-fixed": "#291800",
+                        "outline": "#717882",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#fdaaff",
+                        "tertiary": "#85348d",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-surface-variant": "#404751",
+                        "surface-container": "#eceef5",
+                        "tertiary-container": "#a14ea8",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#73227c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "margin-edge": "40px",
+                        "stack-lg": "48px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-xl": ["Manrope"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-pill { font-variation-settings: 'FILL' 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopAppBar -->
+<nav class="bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer">menu</span>
+<span class="text-xl font-extrabold tracking-tighter text-blue-700 dark:text-blue-400">SOLID x Repsol</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 font-manrope text-sm tracking-tight pb-1" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium font-manrope text-sm tracking-tight hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-2 py-1 rounded" href="#">Learning</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium font-manrope text-sm tracking-tight hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-2 py-1 rounded" href="#">AI Agent</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User Profile Avatar" data-alt="Close-up portrait of a professional woman with a friendly expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD5655TZNA7zc9lpcohQn9bVlF0aKV0HPQ2J13px6gDItpQv2I6w2cV_etXam_Pr49QJ3eeN3OCHKkt4iUDecgB2CiGJxzpFRw6nDqsmSA3WO5FrUV5qlaQEZZWRpjC7800YOco-VGuArrk808CVOmtFzKZEO7kEOdW8U-2I3JNjqW16rOOD-2auVo4TwNJviww6AQn0D7lCFWhKfRqVnZ9mZI0Sb7XYKpCn_LLD1hgLZd3GCs8qz3dY6CfGIL5Cx3xnH5WjgWWll5"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-stack-lg pb-32">
+<!-- Hero Section -->
+<header class="mb-stack-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+<div class="space-y-unit">
+<div class="flex items-center gap-unit">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary rounded-full font-label-bold text-label-sm">Certificación</span>
+<span class="text-slate-400 font-label-sm">•</span>
+<span class="text-slate-500 font-label-sm">40 Thinkpills</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-primary">Sprinklr Fundamentals</h1>
+<p class="text-slate-600 max-w-2xl font-body-lg">Domina el ecosistema Sprinklr adaptado al entorno corporativo de Repsol. Aprende a gestionar canales sociales con eficiencia premium.</p>
+</div>
+<div class="bg-white border border-outline-variant p-stack-sm rounded-xl flex items-center gap-4 min-w-[240px]">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 -rotate-90">
+<circle class="text-slate-100" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="44" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-label-bold text-secondary text-xs">65%</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Tu Progreso</p>
+<p class="font-label-sm text-slate-500">26 de 40 completados</p>
+</div>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Content Area -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<!-- Section 1 -->
+<section>
+<div class="flex items-center justify-between mb-unit">
+<h2 class="font-headline-md text-headline-md text-on-surface">Bloque 1: Introducción</h2>
+<span class="text-slate-400 font-label-sm">12 Thinkpills</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Thinkpill 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-lg overflow-hidden bg-slate-900 border border-outline-variant mb-unit transition-all hover:shadow-lg hover:shadow-primary/5">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="Professional clean laptop screen showing data analytics dashboards and Sprinklr interface with soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS9IVkXMbUreFk9kaak8tzlkRZcd-xYoadTFipx5yJ3R7tfBgSQ35mUfu9guFGn6xnhHDKVN54iyeWZ5KLFgsiMn0rlzbe7Iku4_QOJQ_X79eU5HKsCJnN5H-QwKYG-MI-AJixb7t8G2JCfan_9iIPf7IEM4QgTKin8tPzGWhUJDOgrro1eAZUH8hMwnJ1cHuWdjz-ZK-FjeicJik36kjWJk2uQzLdXcZzgvFgF99SAtXbuSxhq_1DHdHW4sm1ZGicc4JNSBx_p80X"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 bg-tertiary text-white text-[10px] font-bold rounded uppercase">Intro</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-slate-200">
+<div class="bg-secondary h-full w-full"></div>
+</div>
+</div>
+<h3 class="font-headline-md text-base text-on-surface group-hover:text-primary transition-colors">Visión General de la Plataforma</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-slate-500 font-label-sm">Completado</span>
+</div>
+</div>
+<!-- Thinkpill 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-lg overflow-hidden bg-slate-900 border border-outline-variant mb-unit transition-all hover:shadow-lg hover:shadow-primary/5">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="Two colleagues looking at a tablet in a bright high-end office lobby, modern architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYi9kBnYpiN6LtRiUluEQPrKW-e5cqjcz736NqBDPpPGGZs4E_rDDT35S_bO0UiPxYLdm0bPX0Ge8g1u-2gm8Lr42kX9F4bAUFHWn8SNo1RaBIuFLA3cXmhAUSow92-b74r6Z5SbgJzLiSGGzr_a18Ubs4_onTAQR7z80omzO3zl3kpoVeao3aU7Xj4Je0FnTx3KW2DfmUIzgru_VnJuWYSjVkUiiS0zXeikbNE2NO5MUEcHC3SppfrQuTEJ9jqrCcwNGfqjKHGoR4"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 bg-tertiary text-white text-[10px] font-bold rounded uppercase">Registro</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-slate-200">
+<div class="bg-secondary h-full w-[15%]"></div>
+</div>
+</div>
+<h3 class="font-headline-md text-base text-on-surface group-hover:text-primary transition-colors">Cómo realizar el registro en el entorno REPSOL</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-slate-400 text-sm">schedule</span>
+<span class="text-slate-500 font-label-sm">03:45 min</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2 -->
+<section>
+<div class="flex items-center justify-between mb-unit">
+<h2 class="font-headline-md text-headline-md text-on-surface">Bloque 2: Estructura</h2>
+<span class="text-slate-400 font-label-sm">28 Thinkpills</span>
+</div>
+<div class="space-y-4">
+<!-- List Item 1 -->
+<div class="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-lg hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">play_circle</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Organización de Workspaces</p>
+<p class="font-label-sm text-slate-500">Módulo 2.1 • 5:20 min</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-lg hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Manual de Nomenclatura REPSOL</p>
+<p class="font-label-sm text-slate-500">PDF Recurso • 2.4 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">download</span>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-lg hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">play_circle</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Jerarquía de Usuarios y Permisos</p>
+<p class="font-label-sm text-slate-500">Módulo 2.2 • 8:15 min</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar / AI Agent -->
+<aside class="lg:col-span-4 space-y-gutter">
+<!-- AI Agent Card -->
+<div class="bg-primary-container p-6 rounded-xl text-white shadow-xl shadow-primary/10 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<p class="font-label-bold">Repsol AI Agent</p>
+<p class="text-blue-100 text-[10px] uppercase tracking-widest">Online &amp; Ready</p>
+</div>
+</div>
+<p class="font-body-md text-blue-50 mb-6 italic">"¿Tienes dudas sobre cómo registrarte en el entorno de Repsol? Estoy aquí para ayudarte con el proceso específico de la compañía."</p>
+<button class="w-full py-3 bg-white text-primary font-label-bold rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
+<span>Consultar al Agente</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Decorative Background element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Upcoming Live Session -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl">
+<h4 class="font-label-bold text-on-surface mb-4">Próxima Sesión Q&amp;A</h4>
+<div class="flex gap-4 mb-4">
+<div class="flex-shrink-0 w-12 h-12 bg-secondary/10 rounded flex flex-col items-center justify-center text-secondary">
+<span class="text-xs font-bold uppercase">Oct</span>
+<span class="text-lg font-extrabold">24</span>
+</div>
+<div>
+<p class="font-label-bold text-sm">Optimización de Workspaces</p>
+<p class="text-slate-500 text-xs">15:00 CET • Microsoft Teams</p>
+</div>
+</div>
+<button class="w-full py-2 border border-primary text-primary font-label-bold text-sm rounded-lg hover:bg-primary/5 transition-colors">
+                        Añadir al Calendario
+                    </button>
+</div>
+<!-- Learning Resources -->
+<div class="bg-slate-50 border border-slate-100 p-6 rounded-xl">
+<h4 class="font-label-bold text-on-surface mb-4">Documentación</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-slate-600 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+<span class="font-label-sm">Guía de Estilo Sprinklr</span>
+</li>
+<li class="flex items-center gap-3 text-slate-600 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="font-label-sm">FAQs del Entorno Repsol</span>
+</li>
+<li class="flex items-center gap-3 text-slate-600 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span class="font-label-sm">Soporte Técnico SOLID</span>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe pt-2 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.02)] z-50">
+<a class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 rounded-lg py-1 px-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-widest mt-1">Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-widest mt-1">AI Agent</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

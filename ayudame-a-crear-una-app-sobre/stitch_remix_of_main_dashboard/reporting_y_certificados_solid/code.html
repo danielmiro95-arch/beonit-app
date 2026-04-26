@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f1f3fa",
+                    "inverse-primary": "#9ecaff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#eceef5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#291800",
+                    "on-primary-fixed": "#001d36",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed": "#ffdcc6",
+                    "outline": "#717882",
+                    "error": "#ba1a1a",
+                    "secondary": "#835500",
+                    "primary-container": "#0072be",
+                    "surface-dim": "#d8dae1",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "tertiary": "#894300",
+                    "inverse-on-surface": "#eef1f7",
+                    "surface-container-highest": "#e0e2e9",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#fff0e8",
+                    "inverse-surface": "#2d3136",
+                    "primary": "#005996",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-error": "#ffffff",
+                    "on-background": "#181c21",
+                    "secondary-fixed-dim": "#ffb955",
+                    "surface-container-high": "#e6e8ef",
+                    "primary-fixed-dim": "#9ecaff",
+                    "surface-variant": "#e0e2e9",
+                    "on-primary-fixed-variant": "#00497d",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-container": "#edf3ff",
+                    "secondary-fixed": "#ffddb4",
+                    "on-secondary-container": "#6c4500",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#feae2f",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb785",
+                    "tertiary-container": "#ad5702",
+                    "primary-fixed": "#d1e4ff",
+                    "on-surface": "#181c21",
+                    "on-tertiary-fixed": "#301400",
+                    "on-surface-variant": "#404751",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#0061a3",
+                    "outline-variant": "#c0c7d3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "lg": "48px",
+                    "gutter": "24px",
+                    "container_max": "1280px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "caption": ["Manrope"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f8f9ff; }
+        .soft-shadow { box-shadow: 0 4px 20px 0 rgba(0, 114, 190, 0.06); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .circular-progress {
+            background: radial-gradient(closest-side, white 79%, transparent 80% 100%),
+                        conic-gradient(#0072be 75%, #e2e8f0 0);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-xl font-extrabold tracking-tighter text-blue-600 dark:text-blue-400">SOLID</span>
+<nav class="hidden md:flex gap-6 ml-8">
+<a class="text-slate-500 dark:text-slate-400 font-manrope text-sm font-semibold tracking-tight hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 font-manrope text-sm font-semibold tracking-tight hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Learning</a>
+<a class="text-blue-600 dark:text-blue-400 font-bold font-manrope text-sm tracking-tight px-3 py-1 rounded-lg" href="#">Reporting</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img alt="User" data-alt="professional portrait of a corporate executive with a friendly expression in a clean studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBIej32mGzYKWe2UtIZ1XRLDxXCmwcciB4XPgnw2BRBJXN-j-1RueJKrVlL_XNN5C7n-JkRvLLTkknuQqzrldS95F9G0aVIWXNTOe629N6uUEi-jTmU2yORM0rSl0bKo8nHBQgmFGY43Fi2XQPcmvyAHAPPoXd5awp7g_vg8cNeGl5DSgo3DiyEGBPTKQDlddLmDraRv6RsGOpSv9aUlbwoYbfUfTrBp9N7Kj-foiZN_yqETqlbFFMn3kkwW_488v2Bu7S1DPYcAsE"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-10 space-y-12">
+<!-- Summary Header Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+<div class="lg:col-span-7 space-y-4">
+<h1 class="font-h1 text-h1 text-on-background">Tu rendimiento global</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Has completado el 75% de tu itinerario formativo anual. Estás 12 puntos por encima de la media de tu equipo. ¡Sigue así!
+                </p>
+<div class="flex gap-4 pt-4">
+<button class="bg-primary-container text-white px-6 py-3 rounded-xl font-label-bold text-label-bold hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        Siguiente paso sugerido
+                    </button>
+<button class="bg-white border border-slate-200 text-primary px-6 py-3 rounded-xl font-label-bold text-label-bold hover:bg-slate-50 transition-all">
+                        Ver plan detallado
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="relative w-48 h-48 circular-progress rounded-full flex items-center justify-center">
+<div class="flex flex-col items-center">
+<span class="text-4xl font-extrabold text-primary">75%</span>
+<span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Progreso</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Impact Metrics -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl border border-slate-100 soft-shadow">
+<span class="material-symbols-outlined text-primary mb-3">schedule</span>
+<p class="text-slate-500 font-caption text-caption uppercase tracking-wider mb-1">Horas de aprendizaje</p>
+<h3 class="font-h3 text-h3">42.5h</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-100 soft-shadow">
+<span class="material-symbols-outlined text-secondary-container mb-3">pill</span>
+<p class="text-slate-500 font-caption text-caption uppercase tracking-wider mb-1">Thinkpills completadas</p>
+<h3 class="font-h3 text-h3">128</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-100 soft-shadow">
+<span class="material-symbols-outlined text-primary mb-3">smart_toy</span>
+<p class="text-slate-500 font-caption text-caption uppercase tracking-wider mb-1">Consultas AI Agent</p>
+<h3 class="font-h3 text-h3">14</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-100 soft-shadow">
+<span class="material-symbols-outlined text-emerald-500 mb-3">trending_up</span>
+<p class="text-slate-500 font-caption text-caption uppercase tracking-wider mb-1">Score Promedio</p>
+<h3 class="font-h3 text-h3">9.2/10</h3>
+</div>
+</section>
+<!-- Certificates & In Progress Routes - Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- In Progress Routes -->
+<section class="lg:col-span-5 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-h3 text-h3">Rutas en Curso</h2>
+<span class="text-primary font-label-bold text-label-bold cursor-pointer hover:underline">Ver todas</span>
+</div>
+<div class="bg-white rounded-2xl border border-slate-100 soft-shadow overflow-hidden">
+<div class="p-6 border-b border-slate-50">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600">account_tree</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold">Ecosistema Sprinklr (Repsol)</p>
+<p class="text-caption text-slate-500">Última actividad: Ayer</p>
+</div>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<!-- Block 1 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-bold text-sm">1. Introducción y Acceso</span>
+<span class="text-xs font-bold text-primary">100%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-full"></div>
+</div>
+</div>
+<!-- Block 2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-bold text-sm">2. Estructura y Governance</span>
+<span class="text-xs font-bold text-primary">80%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-4/5"></div>
+</div>
+</div>
+<!-- Block 3 -->
+<div class="space-y-2 opacity-60">
+<div class="flex justify-between items-end">
+<span class="font-label-bold text-sm">3. Social Publish</span>
+<span class="text-xs font-bold text-slate-400">0%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-0"></div>
+</div>
+</div>
+<!-- Block 4 -->
+<div class="space-y-2 opacity-60">
+<div class="flex justify-between items-end">
+<span class="font-label-bold text-sm">4. Social Care</span>
+<span class="text-xs font-bold text-slate-400">0%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-0"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achieved Certificates -->
+<section class="lg:col-span-7 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-h3 text-h3 text-on-background">Certificados Alcanzados</h2>
+<span class="text-slate-500 text-sm">4 totales</span>
+</div>
+<div class="space-y-4">
+<!-- Certificate Card 1 -->
+<div class="bg-white p-5 rounded-2xl border border-slate-100 soft-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group hover:border-primary-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-label-bold text-body-md text-on-background">Sprinklr Fundamentals - Bloque 1</h4>
+<p class="text-caption text-slate-500">Completado el 12 de Octubre, 2023</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Core Tools</span>
+<span class="bg-orange-50 text-orange-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Official</span>
+</div>
+</div>
+</div>
+<button class="w-full sm:w-auto bg-secondary-container text-white px-5 py-2.5 rounded-xl font-label-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Descargar PDF
+                        </button>
+</div>
+<!-- Certificate Card 2 -->
+<div class="bg-white p-5 rounded-2xl border border-slate-100 soft-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group hover:border-primary-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-label-bold text-body-md text-on-background">Data Analytics for Managers</h4>
+<p class="text-caption text-slate-500">Completado el 5 de Agosto, 2023</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Strategy</span>
+</div>
+</div>
+</div>
+<button class="w-full sm:w-auto bg-secondary-container text-white px-5 py-2.5 rounded-xl font-label-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Descargar PDF
+                        </button>
+</div>
+<!-- Certificate Card 3 -->
+<div class="bg-white p-5 rounded-2xl border border-slate-100 soft-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group hover:border-primary-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-label-bold text-body-md text-on-background">Social Listening &amp; Brand Health</h4>
+<p class="text-caption text-slate-500">Completado el 20 de Julio, 2023</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Social Media</span>
+</div>
+</div>
+</div>
+<button class="w-full sm:w-auto bg-secondary-container text-white px-5 py-2.5 rounded-xl font-label-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Descargar PDF
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_0_rgba(0,114,190,0.06)] z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-manrope text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-manrope text-[10px] font-medium">Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-manrope text-[10px] font-medium">Proyectos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl px-3 py-1 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-manrope text-[10px] font-medium">Reporting</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-manrope text-[10px] font-medium">AI Agent</span>
+</a>
+</nav>
+</body></html>

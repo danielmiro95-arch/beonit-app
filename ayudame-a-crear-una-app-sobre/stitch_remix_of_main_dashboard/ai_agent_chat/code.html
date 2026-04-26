@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3f3",
+                        "primary-fixed": "#d1e4ff",
+                        "on-secondary-fixed": "#36003d",
+                        "outline-variant": "#c0c7d3",
+                        "secondary-fixed": "#ffd6fc",
+                        "primary-container": "#0072be",
+                        "on-primary-container": "#edf3ff",
+                        "surface-tint": "#0061a3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fff0e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-fixed-dim": "#fdaaff",
+                        "primary-fixed-dim": "#9ecaff",
+                        "secondary": "#8e3d96",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#404751",
+                        "background": "#f9f9f9",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-secondary-container": "#7a2a83",
+                        "on-background": "#1b1b1b",
+                        "on-primary-fixed-variant": "#00497d",
+                        "tertiary-container": "#986300",
+                        "surface": "#f9f9f9",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "inverse-surface": "#303030",
+                        "inverse-primary": "#9ecaff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001d36",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "secondary-container": "#fa9dfe",
+                        "tertiary": "#784d00",
+                        "error-container": "#ffdad6",
+                        "primary": "#005996",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#73227c",
+                        "outline": "#717882",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-surface": "#1b1b1b",
+                        "tertiary-fixed": "#ffddb4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "mobile-margin": "16px",
+                        "desktop-gutter": "24px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "label-bold": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "display-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-md": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ai-shimmer {
+            background: linear-gradient(90deg, #f3f3f3 25%, #e2e2e2 50%, #f3f3f3 75%);
+            background-size: 200% 100%;
+        }
+        .message-bubble-ai {
+            border-bottom-left-radius: 4px;
+        }
+        .message-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white/70 backdrop-blur-md text-sky-700 font-manrope antialiased tracking-tight docked full-width top-0 sticky z-50 border-b border-slate-200/50 shadow-[0_20px_40px_rgba(0,114,190,0.05)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined hover:bg-slate-100/50 transition-colors p-2 rounded-full active:scale-95 duration-200" data-icon="menu">menu</button>
+<h1 class="text-xl font-bold text-sky-700">Beonit AI</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex gap-6">
+<span class="text-slate-500 font-medium cursor-pointer">Home</span>
+<span class="text-slate-500 font-medium cursor-pointer">Learning</span>
+<span class="text-sky-700 font-semibold cursor-pointer border-b-2 border-sky-700">AI Agent</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a business executive with a friendly expression in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8nm5J-I0dzbJ6sj5J8BMh_h3XJYCjvTIxpznVTAPj2EG2suvJjyTr8SNmGwcsBNbf6AEJ-d6lNn_9H31XUHV08pnZygjnB3SJTOS4logha4ZyCOwcPdCu-Uxu--QsrePtIUPPu-qCBvyMFeNNFgnUSgux9-IrJESR1mIJZe4bYmU01lKJYt0KVWPdorP6fQH-4r9yCShHQxexTn8n9ug_13ja5XnXnL-S4ssy3Z5kBl9ipgEjHKFHcOZzTMRyUVzd9Ih9SSG_urej"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col w-full max-w-4xl mx-auto px-mobile-margin md:px-desktop-gutter py-md">
+<!-- Conversation Area -->
+<div class="flex-1 flex flex-col gap-6 mb-32 overflow-y-auto">
+<!-- AI Welcome Message (Generated State) -->
+<div class="flex flex-col gap-3 max-w-[85%] self-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-white shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="text-caption font-label-bold text-secondary uppercase tracking-widest">AI Agent</span>
+</div>
+<div class="glass-card message-bubble-ai p-4 rounded-2xl shadow-[0_10px_20px_rgba(0,0,0,0.03)] border border-outline-variant/30">
+<p class="text-body-md text-on-surface">¡Hola, Decision Maker! Estoy listo para ayudarte con tu estrategia de hoy. ¿En qué podemos avanzar?</p>
+</div>
+</div>
+<!-- User Message (Writing State) -->
+<div class="flex flex-col gap-3 max-w-[85%] self-end">
+<div class="flex items-center gap-2 justify-end">
+<span class="text-caption font-label-bold text-slate-500 uppercase tracking-widest text-right">Tú</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+<div class="bg-primary-container message-bubble-user p-4 rounded-2xl shadow-[0_10px_20px_rgba(0,114,190,0.1)]">
+<p class="text-body-md text-on-primary-container">Necesito un resumen de los puntos clave del módulo de 'Escalabilidad Empresarial' y cómo aplicarlo a mi proyecto actual.</p>
+</div>
+</div>
+<!-- AI Response (Loading State) -->
+<div class="flex flex-col gap-3 max-w-[85%] self-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-white shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="text-caption font-label-bold text-secondary uppercase tracking-widest">Analizando</span>
+</div>
+<div class="glass-card message-bubble-ai p-4 rounded-2xl shadow-[0_10px_20px_rgba(0,0,0,0.03)] border border-outline-variant/30 flex flex-col gap-2">
+<div class="h-4 w-48 bg-slate-100 rounded-full animate-pulse"></div>
+<div class="h-4 w-64 bg-slate-100 rounded-full animate-pulse"></div>
+<div class="h-4 w-32 bg-slate-100 rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- AI Insight Card (Generated State with Premium Styling) -->
+<div class="flex flex-col gap-3 max-w-[95%] self-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="psychology">psychology</span>
+</div>
+<span class="text-caption font-label-bold text-secondary uppercase tracking-widest">Estrategia Sugerida</span>
+</div>
+<div class="glass-card message-bubble-ai p-6 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.05)] border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-4">
+<span class="text-headline-sm font-headline-sm text-on-background">Escalabilidad Empresarial</span>
+<span class="px-2 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold border border-secondary/20">AI INSIGHT</span>
+</div>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-bold text-on-surface">Automatización de Procesos Core</p>
+<p class="text-caption text-slate-600">Identifica tareas repetitivas en tu flujo de ventas actual para reducir el CAC en un 15%.</p>
+</div>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-bold text-on-surface">Infraestructura Elástica</p>
+<p class="text-caption text-slate-600">Considera la migración a microservicios para soportar el crecimiento proyectado del Q3.</p>
+</div>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<button class="flex items-center gap-2 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Exportar Plan
+                        </button>
+<div class="flex gap-2">
+<button class="material-symbols-outlined p-1 rounded hover:bg-slate-100 text-slate-400" data-icon="thumb_up">thumb_up</button>
+<button class="material-symbols-outlined p-1 rounded hover:bg-slate-100 text-slate-400" data-icon="thumb_down">thumb_down</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input & Suggestions Area -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-xl border-t border-slate-200/50 pb-safe">
+<div class="max-w-4xl mx-auto p-4">
+<!-- Quick Suggestions (Horizontal Scroll) -->
+<div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-secondary/30 text-secondary bg-white shadow-sm hover:bg-secondary/5 transition-all text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="summarize">summarize</span>
+                    Resume este módulo
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-secondary/30 text-secondary bg-white shadow-sm hover:bg-secondary/5 transition-all text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="rocket_launch">rocket_launch</span>
+                    Ayúdame con mi proyecto
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-secondary/30 text-secondary bg-white shadow-sm hover:bg-secondary/5 transition-all text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="playlist_add_check">playlist_add_check</span>
+                    Genera próximos pasos
+                </button>
+</div>
+<!-- Input Field -->
+<div class="relative flex items-center gap-3">
+<div class="flex-1 relative">
+<input class="w-full bg-slate-100 border-none rounded-2xl py-4 pl-5 pr-12 text-on-background focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Hazme una pregunta sobre el curso..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 hover:text-primary" data-icon="attachment">attachment</button>
+</div>
+<button class="bg-secondary p-4 rounded-2xl text-white shadow-lg shadow-secondary/30 active:scale-95 transition-transform">
+<span class="material-symbols-outlined block" data-icon="send">send</span>
+</button>
+</div>
+<!-- Footer Meta -->
+<p class="text-[10px] text-center text-slate-400 mt-4 uppercase tracking-[0.2em] font-bold">Powered by Beonit AI Intelligence</p>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around items-center py-3 z-50">
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold uppercase mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-[10px] font-bold uppercase mt-1">Learn</span>
+</div>
+<div class="flex flex-col items-center text-sky-700">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-[10px] font-bold uppercase mt-1">AI Agent</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase mt-1">Profile</span>
+</div>
+</nav>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</body></html>
